@@ -8,6 +8,9 @@ use InvalidArgumentException;
 
 /**
  * Immutable value object for an uploaded document.
+ *
+ * The tenant id decides which rules apply, so take it from the authenticated session, never
+ * from the upload: otherwise a client could pick the tenant with the loosest rules.
  */
 final readonly class Document
 {
