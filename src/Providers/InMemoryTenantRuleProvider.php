@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace DocumentValidation\Tenants;
+namespace DocumentValidation\Providers;
 
 use DocumentValidation\Contracts\TenantRuleProvider;
 use DocumentValidation\Contracts\ValidationRule;

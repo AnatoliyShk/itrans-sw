@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace DocumentValidation\Tests\Tenants;
+namespace DocumentValidation\Tests\Providers;
 
 use DocumentValidation\Exceptions\UnknownTenantException;
 use DocumentValidation\Rules\MaxDocumentSizeRule;
 use DocumentValidation\ValueObjects\TenantId;
-use DocumentValidation\Tenants\InMemoryTenantRuleProvider;
+use DocumentValidation\Providers\InMemoryTenantRuleProvider;
 use PHPUnit\Framework\TestCase;
 
 final class InMemoryTenantRuleProviderTest extends TestCase

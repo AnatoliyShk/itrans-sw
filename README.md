@@ -16,7 +16,7 @@ php examples/integration.php    # integration demo
 ## Design reasoning
 
 **Structure and contracts.** The component is one small feature, so folders group classes
-by their role: `Contracts`, `Rules`, `Tenants`, `Services`, `ValueObjects` and
+by their role: `Contracts`, `Rules`, `Providers`, `Services`, `ValueObjects` and
 `Exceptions`. There are two interfaces, one for each thing that is expected to change.
 `ValidationRule` is a single check, so a new rule is a new class. `TenantRuleProvider`
 answers which rules apply to a tenant, so rules can later come from a database or a config
@@ -30,6 +30,9 @@ rules.
 interface name plus where the rules are kept, which leaves room for a
 `DatabaseTenantRuleProvider`. It is a provider and not a repository because the validator
 only reads rules and never saves them.
+`Providers` holds the implementations of `TenantRuleProvider`: each one provides a tenant's
+rules from a different source. These are not Laravel service providers, which register
+services in the framework.
 `Services` holds classes that coordinate work and keep no data of their own. For now that is
 only `DocumentValidator`, which gets the tenant's rules, runs them and combines the results.
 

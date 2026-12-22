@@ -11,7 +11,7 @@ use DocumentValidation\Rules\AllowedMetadataValuesRule;
 use DocumentValidation\Rules\MaxDocumentSizeRule;
 use DocumentValidation\Rules\ProhibitedWordsRule;
 use DocumentValidation\Rules\RequiredMetadataFieldsRule;
-use DocumentValidation\Tenants\InMemoryTenantRuleProvider;
+use DocumentValidation\Providers\InMemoryTenantRuleProvider;
 use DocumentValidation\Exceptions\UnknownTenantException;
 use DocumentValidation\ValueObjects\TenantId;
 
