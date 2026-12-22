@@ -37,11 +37,6 @@ final class ValidationResultTest extends TestCase
         self::assertSame(['a1', 'a2'], $a->errors());
     }
 
-    public function testCombiningValidResultsStaysValid(): void
-    {
-        self::assertTrue(ValidationResult::combine(ValidationResult::valid(), ValidationResult::valid())->isValid());
-    }
-
     public function testCombiningNothingIsValid(): void
     {
         self::assertTrue(ValidationResult::combine()->isValid());

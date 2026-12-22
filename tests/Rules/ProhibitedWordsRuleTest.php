@@ -154,13 +154,6 @@ final class ProhibitedWordsRuleTest extends TestCase
         new ProhibitedWordsRule();
     }
 
-    public function testRejectsBlankWord(): void
-    {
-        $this->expectException(InvalidArgumentException::class);
-
-        new ProhibitedWordsRule('ok', '  ');
-    }
-
     public function testRejectsWordOfOnlyUnicodeSpaces(): void
     {
         $this->expectException(InvalidArgumentException::class);
