@@ -60,7 +60,8 @@ final readonly class ProhibitedWordsRule implements ValidationRule
     }
 
     /**
-     * Lookarounds instead of \b so word boundaries respect Unicode letters and digits.
+     * Lookarounds instead of \b so word boundaries respect Unicode letters and digits, and so
+     * an underscore does not hide a word.
      * \p{M} covers accents stored as a separate character, so neither "cafe" nor "clair" matches inside "café" or "éclair" in that form.
      * Whitespace inside a phrase matches any whitespace run, so "top  secret" or a line break cannot bypass "top secret".
      */
@@ -68,6 +69,9 @@ final readonly class ProhibitedWordsRule implements ValidationRule
     {
         $literal = str_replace(' ', '\s+', preg_quote($word, '/'));
 
-        return '/(?<![\p{L}\p{M}\p{N}_])' . $literal . '(?![\p{L}\p{M}\p{N}_])/iu';
+        // Many emoji end with U+FE0F or U+20E3, which count as marks but are not part of a word.
+        $wordCharacter = '(?![\x{FE0F}\x{20E3}])[\p{L}\p{M}\p{N}]';
+
+        return '/(?<!' . $wordCharacter . ')' . $literal . '(?!' . $wordCharacter . ')/iu';
     }
 }

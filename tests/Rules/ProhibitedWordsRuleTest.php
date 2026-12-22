@@ -31,6 +31,12 @@ final class ProhibitedWordsRuleTest extends TestCase
         yield 'mixed case' => ['a SeCrEt'];
         yield 'punctuation around' => ['(secret).'];
         yield 'start of line' => ["line\nsecret"];
+        yield 'underscores around' => ['_secret_'];
+        yield 'underscore joined' => ['secret_key'];
+        yield 'emoji before' => ["\u{2764}\u{FE0F}secret"];
+        yield 'emoji after' => ["secret\u{2764}\u{FE0F}"];
+        yield 'emoji mark after' => ["secret\u{FE0F}"];
+        yield 'keycap emoji before' => ["1\u{FE0F}\u{20E3}secret"];
     }
 
     #[DataProvider('nonMatchingContent')]
@@ -44,9 +50,7 @@ final class ProhibitedWordsRuleTest extends TestCase
     {
         yield 'prefix' => ['secretary'];
         yield 'suffix' => ['topsecret'];
-        yield 'underscore joined' => ['secret_key'];
         yield 'digit joined' => ['secret2'];
-        yield 'underscore before' => ['_secret'];
         yield 'digit before' => ['2secret'];
         yield 'separate accent before' => ["e\u{301}secret"];
     }
